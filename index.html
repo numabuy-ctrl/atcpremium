@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BETINVESTOR PRO - Gestión de Inversiones Alto Riesgo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Login Premium */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f23 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: backgroundMove 20s linear infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50%, -50%); }
+        }
+
+        .login-box {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            width: 400px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-box h2 {
+            margin-bottom: 30px;
+            color: #00d4ff;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .login-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .error {
+            color: #ff4757;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Header Premium */
+        .header {
+            background: linear-gradient(90deg, #0f0f23, #1a1a2e);
+            color: #ffffff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #00d4ff;
+            box-shadow: 0 2px 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            background: linear-gradient(45deg, #00d4ff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Navegación Premium */
+        .nav {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            padding: 20px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+        }
+
+        /* Secciones */
+        .section {
+            display: none;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Dashboard Premium */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 15, 35, 0.9));
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .metric-card h3 {
+            color: #8892b0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 5px;
+        }
+
+        .metric-change {
+            font-size: 14px;
+            color: #8892b0;
+        }
+
+        .metric-change.positive {
+            color: #00ff88;
+        }
+
+        .metric-change.negative {
+            color: #ff4757;
+        }
+
+        /* Gráficos */
+        .chart-container {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 15, 35, 0.9));
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .chart-container h3 {
+            color: #00d4ff;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        /* Tablas Premium */
+        .table-container {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 15, 35, 0.9));
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+
+        .premium-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .premium-table th {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0f0f23;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        .premium-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .premium-table tr:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        /* Formularios Premium */
+        .form-container {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 15, 35, 0.9));
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: #00d4ff;
+            margin-bottom: 30px;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #8892b0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Botones Premium */
+        .btn-primary {
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+        }
+
+        /* Estados de inversión */
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-pending {
+            background: linear-gradient(45deg, #ffa502, #ff6348);
+            color: white;
+        }
+
+        .status-win {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            color: #0f0f23;
+        }
+
+        .status-loss {
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Utilidades */
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-20 { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <!-- Login Premium -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box fade-in">
+            <h2>🎯 BETINVESTOR PRO</h2>
+            <p style="color: #8892b0; margin-bottom: 30px;">Gestión de Inversiones Alto Riesgo</p>
+            <input type="text" id="username" placeholder="Usuario" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <button onclick="login()">INICIAR SESIÓN</button>
+            <div id="loginError" class="error"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 BETINVESTOR PRO</h1>
+            <div class="user-info">
+                <span id="currentUser"></span>
+                <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('dashboard')">📊 Dashboard</button>
+            <button class="nav-btn" onclick="showSection('inversiones')">💰 Inversiones</button>
+            <button class="nav-btn" onclick="showSection('calculadora')">🧮 Calculadora</button>
+            <button class="nav-btn" onclick="showSection('analisis')">📈 Análisis</button>
+            <button class="nav-btn" onclick="showSection('reportes')">📋 Reportes</button>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section active fade-in">
+            <div class="dashboard-grid">
+                <div class="metric-card">
+                    <h3>Inversiones del Día</h3>
+                    <div class="metric-value" id="inversionesDia">$0</div>
+                    <div class="metric-change" id="cambioInversionesDia">Sin cambios</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Dinero Invertido (COP)</h3>
+                    <div class="metric-value" id="totalInvertido">$0</div>
+                    <div class="metric-change">Total acumulado</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Utilidad del Día</h3>
+                    <div class="metric-value" id="utilidadDia">$0</div>
+                    <div class="metric-change" id="cambioUtilidadDia">Sin cambios</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Balance del Mes</h3>
+                    <div class="metric-value" id="balanceMes">$0</div>
+                    <div class="metric-change" id="cambioBalanceMes">Sin cambios</div>
+                </div>
+                <div class="metric-card">
+                    <h3>ROI Promedio</h3>
+                    <div class="metric-value" id="roiPromedio">0%</div>
+                    <div class="metric-change">Retorno sobre inversión</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Win Rate</h3>
+                    <div class="metric-value" id="winRate">0%</div>
+                    <div class="metric-change">Tasa de acierto</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>📊 Evolución de Inversiones</h3>
+                <canvas id="chartEvolucion" width="400" height="200"></canvas>
+            </div>
+
+            <div class="table-container">
+                <h3>🔄 Últimas Inversiones</h3>
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Pronóstico</th>
+                            <th>Inversión</th>
+                            <th>Resultado</th>
+                            <th>Utilidad</th>
+                            <th>Usuario</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ultimasInversiones">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Inversiones Section -->
+        <div id="inversiones" class="section fade-in">
+            <div class="form-container">
+                <h2>💰 Registrar Nueva Inversión</h2>
+                <form id="inversionForm" onsubmit="return guardarInversion(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fecha</label>
+                            <input type="date" id="fechaInversion" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hora</label>
+                            <input type="time" id="horaInversion" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Deporte</label>
+                            <select id="deporte" required>
+                                <option value="">Seleccionar</option>
+                                <option value="futbol">Fútbol</option>
+                                <option value="baloncesto">Baloncesto</option>
+                                <option value="tenis">Tenis</option>
+                                <option value="beisbol">Béisbol</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Liga / Torneo</label>
+                            <input type="text" id="liga" placeholder="Ej: La Liga, Premier League" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Partido / Evento</label>
+                            <input type="text" id="partido" placeholder="Ej: Real Madrid vs Barcelona" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipo de Pronóstico</label>
+                            <select id="tipoPronostico" required>
+                                <option value="">Seleccionar</option>
+                                <option value="1X2">1X2 (Resultado Final)</option>
+                                <option value="handicap">Handicap Asiático</option>
+                                <option value="over_under">Over/Under</option>
+                                <option value="ambos-marcan">Ambos Marcan</option>
+                                <option value="dc">Doble Oportunidad</option>
+                                <option value="tiros-esquina">Tiros de Esquina</option>
+                                <option value="tarjetas">Tarjetas Amarillas</option>
+                                <option value="jugador">Jugador Anota</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pronóstico Específico</label>
+                            <input type="text" id="pronostico" placeholder="Ej: Over 2.5 goles" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cuota</label>
+                            <input type="number" id="cuota" step="0.01" placeholder="Ej: 1.85" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Monto Inversión (COP)</label>
+                            <input type="number" id="montoInversion" placeholder="Ej: 500000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Probabilidad Estimada (%)</label>
+                            <input type="number" id="probabilidad" min="0" max="100" placeholder="Ej: 65" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Riesgo</label>
+                            <select id="riesgo" required>
+                                <option value="">Seleccionar</option>
+                                <option value="bajo">Bajo</option>
+                                <option value="medio">Medio</option>
+                                <option value="alto">Alto</option>
+                                <option value="muy-alto">Muy Alto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Casa de Apuestas</label>
+                            <select id="casaApuestas" required>
+                                <option value="">Seleccionar</option>
+                                <option value="bet365">Bet365</option>
+                                <option value="william-hill">William Hill</option>
+                                <option value="betfair">Betfair</option>
+                                <option value="pinnacle">Pinnacle</option>
+                                <option value="1xbet">1xBet</option>
+                                <option value="betway">Betway</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Número de Ticket</label>
+                            <input type="text" id="ticket" placeholder="Opcional">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Análisis y Razonamiento</label>
+                        <textarea id="analisis" rows="4" placeholder="Explica tu análisis: estadísticas, forma, lesiones, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">💰 REGISTRAR INVERSIÓN</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h3>📋 Inversiones Pendientes</h3>
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha/Hora</th>
+                            <th>Evento</th>
+                            <th>Pronóstico</th>
+                            <th>Inversión</th>
+                            <th>Cuota</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inversionesPendientes">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Calculadora Section -->
+        <div id="calculadora" class="section fade-in">
+            <div class="form-container">
+                <h2>🧮 Calculadora de Apuestas</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Inversión (COP)</label>
+                        <input type="number" id="calcInversion" placeholder="Ej: 100000" oninput="calcularApuesta()">
+                    </div>
+                    <div class="form-group">
+                        <label>Cuota</label>
+                        <input type="number" id="calcCuota" step="0.01" placeholder="Ej: 1.85" oninput="calcularApuesta()">
+                    </div>
+                    <div class="form-group">
+                        <label>Probabilidad (%)</label>
+                        <input type="number" id="calcProbabilidad" placeholder="Ej: 65" oninput="calcularApuesta()">
+                    </div>
+                </div>
+
+                <div id="resultadosCalculadora" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ganancia Potencial</label>
+                            <input type="text" id="gananciaPotencial" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>ROI Esperado (%)</label>
+                            <input type="text" id="roiEsperado" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor Esperado</label>
+                            <input type="text" id="valorEsperado" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stake Recomendado (Kelly Criterion)</label>
+                            <input type="text" id="stakeKelly" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Riesgo Asociado</label>
+                            <input type="text" id="riesgoCalculado" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Análisis Section -->
+        <div id="analisis" class="section fade-in">
+            <div class="dashboard-grid">
+                <div class="metric-card">
+                    <h3>Total Invertido</h3>
+                    <div class="metric-value" id="totalInvertidoAnalisis">$0</div>
+                    <div class="metric-change">Dinero total invertido</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Ganado</h3>
+                    <div class="metric-value" id="totalGanado">$0</div>
+                    <div class="metric-change positive">Ganancias netas</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Perdido</h3>
+                    <div class="metric-value" id="totalPerdido">$0</div>
+                    <div class="metric-change negative">Pérdidas acumuladas</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Balance Neto</h3>
+                    <div class="metric-value" id="balanceNeto">$0</div>
+                    <div class="metric-change">Ganancia/Pérdida total</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>📊 Distribución por Deporte</h3>
+                <canvas id="chartDeportes" width="400" height="200"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>📈 Evolución Mensual</h3>
+                <canvas id="chartMensual" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <!-- Reportes Section -->
+        <div id="reportes" class="section fade-in">
+            <div class="form-container">
+                <h2>📋 Generar Reportes</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha Inicio</label>
+                        <input type="date" id="fechaInicioReporte">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Fin</label>
+                        <input type="date" id="fechaFinReporte">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="estadoReporte">
+                            <option value="">Todos</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="ganada">Ganadas</option>
+                            <option value="perdida">Perdidas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Usuario</label>
+                        <select id="usuarioReporte">
+                            <option value="">Todos</option>
+                            <option value="NERONKING">NERONKING</option>
+                            <option value="DANI">DANI</option>
+                            <option value="CHIKYBRO">CHIKYBRO</option>
+                            <option value="SEBAS">SEBAS</option>
+                            <option value="NATHA">NATHA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <button class="btn-primary" onclick="generarReporte()">📊 Generar Reporte</button>
+                    <button class="btn-primary" onclick="exportarExcel()" style="background: linear-gradient(45deg, #217346, #185a35);">📈 Exportar Excel</button>
+                    <button class="btn-primary" onclick="exportarPDF()" style="background: linear-gradient(45deg, #d32f2f, #b71c1c);">📄 Exportar PDF</button>
+                </div>
+            </div>
+
+            <div id="resultadoReporte"></div>
+        </div>
+    </div>
+
+    <script>
+        // Configuración global
+        const USUARIOS = {
+            'NERONKING': 'CMML821012',
+            'DANI': 'DMMM0106',
+            'CHIKYBRO': 'AMML0303',
+            'SEBAS': 'SBF777',
+            'NATHA': 'NMM0327'
+        };
+
+        // Estado de la aplicación
+        let estado = {
+            usuarioActual: '',
+            inversiones: JSON.parse(localStorage.getItem('inversiones')) || [],
+            resultados: JSON.parse(localStorage.getItem('resultados')) || []
+        };
+
+        // Funciones de Login
+        function login() {
+            const username = document.getElementById('username').value.toUpperCase();
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (USUARIOS[username] && USUARIOS[username] === password) {
+                estado.usuarioActual = username;
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('currentUser').textContent = `Usuario: ${username}`;
+                inicializarApp();
+            } else {
+                errorDiv.textContent = 'Usuario o contraseña incorrectos';
+            }
+        }
+
+        function logout() {
+            estado.usuarioActual = '';
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginError').textContent = '';
+        }
+
+        // Navegación
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (sectionId === 'dashboard') {
+                actualizarDashboard();
+            } else if (sectionId === 'analisis') {
+                actualizarAnalisis();
+            } else if (sectionId === 'reportes') {
+                inicializarReportes();
+            }
+        }
+
+        // Inicializar aplicación
+        function inicializarApp() {
+            actualizarDashboard();
+            cargarInversionesPendientes();
+            inicializarFechas();
+        }
+
+        function inicializarFechas() {
+            const hoy = new Date();
+            document.getElementById('fechaInversion').valueAsDate = hoy;
+            document.getElementById('horaInversion').value = hoy.toTimeString().slice(0, 5);
+        }
+
+        // Guardar inversión
+        function guardarInversion(event) {
+            event.preventDefault();
+            
+            const inversion = {
+                id: Date.now(),
+                fecha: document.getElementById('fechaInversion').value,
+                hora: document.getElementById('horaInversion').value,
+                deporte: document.getElementById('deporte').value,
+                liga: document.getElementById('liga').value,
+                partido: document.getElementById('partido').value,
+                tipoPronostico: document.getElementById('tipoPronostico').value,
+                pronostico: document.getElementById('pronostico').value,
+                cuota: parseFloat(document.getElementById('cuota').value),
+                montoInversion: parseFloat(document.getElementById('montoInversion').value),
+                probabilidad: parseFloat(document.getElementById('probabilidad').value),
+                riesgo: document.getElementById('riesgo').value,
+                casaApuestas: document.getElementById('casaApuestas').value,
+                ticket: document.getElementById('ticket').value,
+                analisis: document.getElementById('analisis').value,
+                usuario: estado.usuarioActual,
+                estado: 'pendiente',
+                fechaRegistro: new Date().toISOString()
+            };
+            
+            estado.inversiones.push(inversion);
+            localStorage.setItem('inversiones', JSON.stringify(estado.inversiones));
+            
+            // Limpiar formulario
+            document.getElementById('inversionForm').reset();
+            inicializarFechas();
+            
+            // Actualizar vistas
+            actualizarDashboard();
+            cargarInversionesPendientes();
+            
+            alert('✅ Inversión registrada exitosamente');
+            return false;
+        }
+
+        // Actualizar Dashboard
+        function actualizarDashboard() {
+            const hoy = new Date().toISOString().split('T')[0];
+            const inversionesHoy = estado.inversiones.filter(inv => inv.fecha === hoy);
+            const totalInvertidoHoy = inversionesHoy.reduce((sum, inv) => sum + inv.montoInversion, 0);
+            
+            // Calcular utilidad del día
+            const resultadosHoy = estado.resultados.filter(res => res.fecha === hoy);
+            const gananciasHoy = resultadosHoy.filter(res => res.resultado === 'ganada').reduce((sum, res) => sum + res.utilidad, 0);
+            const perdidasHoy = resultadosHoy.filter(res => res.resultado === 'perdida').reduce((sum, res) => sum + res.perdida, 0);
+            const utilidadDia = gananciasHoy - perdidasHoy;
+            
+            // Calcular mes actual
+            const mesActual = new Date().toISOString().slice(0, 7);
+            const resultadosMes = estado.resultados.filter(res => res.fecha.startsWith(mesActual));
+            const gananciasMes = resultadosMes.filter(res => res.resultado === 'ganada').reduce((sum, res) => sum + res.utilidad, 0);
+            const perdidasMes = resultadosMes.filter(res => res.resultado === 'perdida').reduce((sum, res) => sum + res.perdida, 0);
+            const balanceMes = gananciasMes - perdidasMes;
+            
+            // Calcular totales
+            const totalInvertido = estado.inversiones.reduce((sum, inv) => sum + inv.montoInversion, 0);
+            const totalGanado = estado.resultados.filter(res => res.resultado === 'ganada').reduce((sum, res) => sum + res.utilidad, 0);
+            const totalPerdido = estado.resultados.filter(res => res.resultado === 'perdida').reduce((sum, res) => sum + res.perdida, 0);
+            const balanceNeto = totalGanado - totalPerdido;
+            
+            // Calcular estadísticas
+            const totalInversiones = estado.resultados.length;
+            const ganadas = estado.resultados.filter(res => res.resultado === 'ganada').length;
+            const winRate = totalInversiones > 0 ? (ganadas / totalInversiones * 100) : 0;
+            const roiPromedio = totalInvertido > 0 ? (balanceNeto / totalInvertido * 100) : 0;
+            
+            // Actualizar UI
+            document.getElementById('inversionesDia').textContent = `$${formatearNumero(totalInvertidoHoy)}`;
+            document.getElementById('totalInvertido').textContent = `$${formatearNumero(totalInvertido)}`;
+            document.getElementById('utilidadDia').textContent = `$${formatearNumero(utilidadDia)}`;
+            document.getElementById('balanceMes').textContent = `$${formatearNumero(balanceMes)}`;
+            document.getElementById('roiPromedio').textContent = `${roiPromedio.toFixed(2)}%`;
+            document.getElementById('winRate').textContent = `${winRate.toFixed(1)}%`;
+            
+            // Colorear cambios
+            const cambioUtilidadDia = document.getElementById('cambioUtilidadDia');
+            const cambioBalanceMes = document.getElementById('cambioBalanceMes');
+            
+            cambioUtilidadDia.textContent = utilidadDia >= 0 ? '↑ Ganancia' : '↓ Pérdida';
+            cambioUtilidadDia.className = utilidadDia >= 0 ? 'metric-change positive' : 'metric-change negative';
+            
+            cambioBalanceMes.textContent = balanceMes >= 0 ? '↑ Positivo' : '↓ Negativo';
+            cambioBalanceMes.className = balanceMes >= 0 ? 'metric-change positive' : 'metric-change negative';
+            
+            // Cargar últimas inversiones
+            cargarUltimasInversiones();
+        }
+
+        // Cargar inversiones pendientes
+        function cargarInversionesPendientes() {
+            const pendientes = estado.inversiones.filter(inv => inv.estado === 'pendiente');
+            const container = document.getElementById('inversionesPendientes');
+            
+            if (pendientes.length === 0) {
+                container.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #8892b0;">No hay inversiones pendientes</td></tr>';
+                return;
+            }
+            
+            container.innerHTML = pendientes.map(inversion => `
+                <tr>
+                    <td>${inversion.fecha} ${inversion.hora}</td>
+                    <td>${inversion.partido}</td>
+                    <td>${inversion.pronostico}</td>
+                    <td>$${formatearNumero(inversion.montoInversion)}</td>
+                    <td>${inversion.cuota}</td>
+                    <td><span class="status-badge status-pending">Pendiente</span></td>
+                    <td>
+                        <button class="btn-success" onclick="registrarResultado(${inversion.id}, 'ganada')" style="padding: 5px 10px; margin-right: 5px;">✓ Ganó</button>
+                        <button class="btn-danger" onclick="registrarResultado(${inversion.id}, 'perdida')" style="padding: 5px 10px;">✗ Perdió</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Registrar resultado
+        function registrarResultado(inversionId, resultado) {
+            const inversion = estado.inversiones.find(inv => inv.id === inversionId);
+            if (!inversion) return;
+            
+            let utilidad = 0;
+            let perdida = 0;
+            
+            if (resultado === 'ganada') {
+                utilidad = inversion.montoInversion * (inversion.cuota - 1);
+            } else {
+                perdida = inversion.montoInversion;
+            }
+            
+            const resultadoData = {
+                id: Date.now(),
+                inversionId: inversionId,
+                fecha: new Date().toISOString().split('T')[0],
+                resultado: resultado,
+                utilidad: utilidad,
+                perdida: perdida,
+                usuario: estado.usuarioActual,
+                fechaRegistro: new Date().toISOString()
+            };
+            
+            estado.resultados.push(resultadoData);
+            
+            // Actualizar estado de la inversión
+            inversion.estado = resultado;
+            localStorage.setItem('inversiones', JSON.stringify(estado.inversiones));
+            localStorage.setItem('resultados', JSON.stringify(estado.resultados));
+            
+            // Actualizar vistas
+            actualizarDashboard();
+            cargarInversionesPendientes();
+            
+            alert(`✅ Resultado registrado: ${resultado === 'ganada' ? 'GANANCIA' : 'PÉRDIDA'} de $${formatearNumero(resultado === 'ganada' ? utilidad : perdida)}`);
+        }
+
+        // Cargar últimas inversiones
+        function cargarUltimasInversiones() {
+            const todasInversiones = [...estado.inversiones].reverse().slice(0, 10);
+            const container = document.getElementById('ultimasInversiones');
+            
+            if (todasInversiones.length === 0) {
+                container.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #8892b0;">No hay inversiones registradas</td></tr>';
+                return;
+            }
+            
+            container.innerHTML = todasInversiones.map(inversion => {
+                const resultado = estado.resultados.find(res => res.inversionId === inversion.id);
+                let estadoTexto = '<span class="status-badge status-pending">Pendiente</span>';
+                let utilidadTexto = '-';
+                
+                if (resultado) {
+                    if (resultado.resultado === 'ganada') {
+                        estadoTexto = '<span class="status-badge status-win">GANADA</span>';
+                        utilidadTexto = `$${formatearNumero(resultado.utilidad)}`;
+                    } else {
+                        estadoTexto = '<span class="status-badge status-loss">PERDIDA</span>';
+                        utilidadTexto = `-$${formatearNumero(resultado.perdida)}`;
+                    }
+                }
+                
+                return `
+                    <tr>
+                        <td>${inversion.fecha}</td>
+                        <td>${inversion.pronostico}</td>
+                        <td>$${formatearNumero(inversion.montoInversion)}</td>
+                        <td>${estadoTexto}</td>
+                        <td style="color: ${resultado?.resultado === 'ganada' ? '#00ff88' : '#ff4757'}">${utilidadTexto}</td>
+                        <td>${inversion.usuario}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Calculadora de apuestas
+        function calcularApuesta() {
+            const inversion = parseFloat(document.getElementById('calcInversion').value) || 0;
+            const cuota = parseFloat(document.getElementById('calcCuota').value) || 0;
+            const probabilidad = parseFloat(document.getElementById('calcProbabilidad').value) || 0;
+            
+            if (inversion > 0 && cuota > 0 && probabilidad > 0) {
+                const gananciaPotencial = inversion * (cuota - 1);
+                const roiEsperado = (gananciaPotencial / inversion) * 100;
+                const valorEsperado = (probabilidad / 100 * gananciaPotencial) - ((100 - probabilidad) / 100 * inversion);
+                
+                // Kelly Criterion
+                const q = 1 - (probabilidad / 100);
+                const b = cuota - 1;
+                const kelly = (b * q - q) / b;
+                const stakeRecomendado = Math.max(0, Math.min(kelly * 100, 25)); // Máximo 25% por seguridad
+                
+                // Determinar riesgo
+                let riesgo = 'Bajo';
+                if (probabilidad < 40 || cuota > 3.0) riesgo = 'Alto';
+                else if (probabilidad < 60 || cuota > 2.0) riesgo = 'Medio';
+                
+                document.getElementById('gananciaPotencial').value = `$${formatearNumero(gananciaPotencial)}`;
+                document.getElementById('roiEsperado').value = `${roiEsperado.toFixed(2)}%`;
+                document.getElementById('valorEsperado').value = `$${formatearNumero(valorEsperado)}`;
+                document.getElementById('stakeKelly').value = `${stakeRecomendado.toFixed(1)}%`;
+                document.getElementById('riesgoCalculado').value = riesgo;
+                
+                document.getElementById('resultadosCalculadora').style.display = 'block';
+            } else {
+                document.getElementById('resultadosCalculadora').style.display = 'none';
+            }
+        }
+
+        // Actualizar análisis
+        function actualizarAnalisis() {
+            const totalInvertido = estado.inversiones.reduce((sum, inv) => sum + inv.montoInversion, 0);
+            const totalGanado = estado.resultados.filter(res => res.resultado === 'ganada').reduce((sum, res) => sum + res.utilidad, 0);
+            const totalPerdido = estado.resultados.filter(res => res.resultado === 'perdida').reduce((sum, res) => sum + res.perdida, 0);
+            const balanceNeto = totalGanado - totalPerdido;
+            
+            document.getElementById('totalInvertidoAnalisis').textContent = `$${formatearNumero(totalInvertido)}`;
+            document.getElementById('totalGanado').textContent = `$${formatearNumero(totalGanado)}`;
+            document.getElementById('totalPerdido').textContent = `$${formatearNumero(totalPerdido)}`;
+            document.getElementById('balanceNeto').textContent = `$${formatearNumero(balanceNeto)}`;
+            
+            // Colorear balance neto
+            const balanceElement = document.getElementById('balanceNeto');
+            balanceElement.style.color = balanceNeto >= 0 ? '#00ff88' : '#ff4757';
+        }
+
+        // Inicializar reportes
+        function inicializarReportes() {
+            const hoy = new Date();
+            const primerDiaMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+            
+            document.getElementById('fechaInicioReporte').valueAsDate = primerDiaMes;
+            document.getElementById('fechaFinReporte').valueAsDate = hoy;
+            
+            generarReporte();
+        }
+
+        // Generar reporte
+        function generarReporte() {
+            const fechaInicio = document.getElementById('fechaInicioReporte').value;
+            const fechaFin = document.getElementById('fechaFinReporte').value;
+            const estadoFiltro = document.getElementById('estadoReporte').value;
+            const usuarioFiltro = document.getElementById('usuarioReporte').value;
+            
+            // Filtrar inversiones
+            let inversionesFiltradas = estado.inversiones.filter(inv => {
+                const fechaInv = new Date(inv.fecha);
+                const inicio = new Date(fechaInicio);
+                const fin = new Date(fechaFin);
+                
+                const fechaValida = fechaInv >= inicio && fechaInv <= fin;
+                const estadoValida = !estadoFiltro || inv.estado === estadoFiltro;
+                const usuarioValido = !usuarioFiltro || inv.usuario === usuarioFiltro;
+                
+                return fechaValida && estadoValida && usuarioValido;
+            });
+            
+            // Obtener resultados para estas inversiones
+            const idsInversiones = inversionesFiltradas.map(inv => inv.id);
+            const resultadosFiltrados = estado.resultados.filter(res => idsInversiones.includes(res.inversionId));
+            
+            // Generar estadísticas
+            const totalInvertido = inversionesFiltradas.reduce((sum, inv) => sum + inv.montoInversion, 0);
+            const ganadas = resultadosFiltrados.filter(res => res.resultado === 'ganada').length;
+            const perdidas = resultadosFiltrados.filter(res => res.resultado === 'perdida').length;
+            const totalGanado = resultadosFiltrados.filter(res => res.resultado === 'ganada').reduce((sum, res) => sum + res.utilidad, 0);
+            const totalPerdido = resultadosFiltrados.filter(res => res.resultado === 'perdida').reduce((sum, res) => sum + res.perdida, 0);
+            const balanceNeto = totalGanado - totalPerdido;
+            const winRate = resultadosFiltrados.length > 0 ? (ganadas / resultadosFiltrados.length * 100) : 0;
+            
+            // Generar HTML del reporte
+            let html = `
+                <div class="form-container">
+                    <h3>📊 Resumen del Período</h3>
+                    <div class="dashboard-grid">
+                        <div class="metric-card">
+                            <h3>Total Inversiones</h3>
+                            <div class="metric-value">${inversionesFiltradas.length}</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Total Invertido</h3>
+                            <div class="metric-value">$${formatearNumero(totalInvertido)}</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Balance Neto</h3>
+                            <div class="metric-value" style="color: ${balanceNeto >= 0 ? '#00ff88' : '#ff4757'}">$${formatearNumero(balanceNeto)}</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Win Rate</h3>
+                            <div class="metric-value">${winRate.toFixed(1)}%</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">📋 Detalle de Inversiones</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="premium-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Evento</th>
+                                    <th>Inversión</th>
+                                    <th>Cuota</th>
+                                    <th>Estado</th>
+                                    <th>Utilidad/Pérdida</th>
+                                    <th>Usuario</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+            
+            inversionesFiltradas.forEach(inv => {
+                const resultado = resultadosFiltrados.find(res => res.inversionId === inv.id);
+                let estadoTexto = '<span class="status-badge status-pending">Pendiente</span>';
+                let utilidadTexto = '-';
+                
+                if (resultado) {
+                    if (resultado.resultado === 'ganada') {
+                        estadoTexto = '<span class="status-badge status-win">GANADA</span>';
+                        utilidadTexto = `<span style="color: #00ff88;">+$${formatearNumero(resultado.utilidad)}</span>`;
+                    } else {
+                        estadoTexto = '<span class="status-badge status-loss">PERDIDA</span>';
+                        utilidadTexto = `<span style="color: #ff4757;">-$${formatearNumero(resultado.perdida)}</span>`;
+                    }
+                }
+                
+                html += `
+                    <tr>
+                        <td>${inv.fecha}</td>
+                        <td>${inv.partido}<br><small>${inv.pronostico}</small></td>
+                        <td>$${formatearNumero(inv.montoInversion)}</td>
+                        <td>${inv.cuota}</td>
+                        <td>${estadoTexto}</td>
+                        <td>${utilidadTexto}</td>
+                        <td>${inv.usuario}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('resultadoReporte').innerHTML = html;
+        }
+
+        // Exportar Excel
+        function exportarExcel() {
+            const fechaInicio = document.getElementById('fechaInicioReporte').value;
+            const fechaFin = document.getElementById('fechaFinReporte').value;
+            const estadoFiltro = document.getElementById('estadoReporte').value;
+            const usuarioFiltro = document.getElementById('usuarioReporte').value;
+            
+            // Filtrar datos
+            let inversionesFiltradas = estado.inversiones.filter(inv => {
+                const fechaInv = new Date(inv.fecha);
+                const inicio = new Date(fechaInicio);
+                const fin = new Date(fechaFin);
+                
+                const fechaValida = fechaInv >= inicio && fechaInv <= fin;
+                const estadoValida = !estadoFiltro || inv.estado === estadoFiltro;
+                const usuarioValido = !usuarioFiltro || inv.usuario === usuarioFiltro;
+                
+                return fechaValida && estadoValida && usuarioValido;
+            });
+            
+            // Crear CSV
+            let csv = 'Fecha,Evento,Pronóstico,Tipo,Inversión,Cuota,Probabilidad,Riesgo,Estado,Usuario\n';
+            
+            inversionesFiltradas.forEach(inv => {
+                csv += `"${inv.fecha}","${inv.partido}","${inv.pronostico}","${inv.tipoPronostico}",${inv.montoInversion},${inv.cuota},${inv.probabilidad},"${inv.riesgo}","${inv.estado}","${inv.usuario}"\n`;
+            });
+            
+            // Descargar
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `reporte_inversiones_${fechaInicio}_a_${fechaFin}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Exportar PDF
+        function exportarPDF() {
+            const fechaInicio = document.getElementById('fechaInicioReporte').value;
+            const fechaFin = document.getElementById('fechaFinReporte').value;
+            
+            // Generar HTML para PDF
+            const html = `
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Reporte de Inversiones - BETINVESTOR PRO</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+                        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #00d4ff; padding-bottom: 20px; }
+                        .header h1 { color: #00d4ff; margin: 0; }
+                        .resumen { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                        .resumen h3 { color: #00d4ff; margin-bottom: 15px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        th { background: #00d4ff; color: white; padding: 12px; text-align: left; }
+                        td { padding: 10px; border-bottom: 1px solid #ddd; }
+                        .ganada { color: #28a745; font-weight: bold; }
+                        .perdida { color: #dc3545; font-weight: bold; }
+                        .pendiente { color: #ffc107; font-weight: bold; }
+                        @media print { body { margin: 0; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>🎯 BETINVESTOR PRO</h1>
+                        <h2>Reporte de Inversiones</h2>
+                        <p>Período: ${fechaInicio} a ${fechaFin}</p>
+                        <p>Generado el: ${new Date().toLocaleDateString('es-CO')}</p>
+                    </div>
+                    
+                    <div class="resumen">
+                        <h3>Resumen Ejecutivo</h3>
+                        <p><strong>Total Inversiones:</strong> ${estado.inversiones.length}</p>
+                        <p><strong>Total Invertido:</strong> $${formatearNumero(estado.inversiones.reduce((sum, inv) => sum + inv.montoInversion, 0))}</p>
+                        <p><strong>Balance Neto:</strong> $${formatearNumero(estado.resultados.reduce((sum, res) => sum + (res.utilidad - res.perdida), 0))}</p>
+                    </div>
+                    
+                    <h3>Detalle de Inversiones</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Evento</th>
+                                <th>Pronóstico</th>
+                                <th>Inversión</th>
+                                <th>Cuota</th>
+                                <th>Estado</th>
+                                <th>Usuario</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            // Agregar datos
+            estado.inversiones.forEach(inv => {
+                const estadoClass = inv.estado === 'ganada' ? 'ganada' : inv.estado === 'perdida' ? 'perdida' : 'pendiente';
+                html += `
+                    <tr>
+                        <td>${inv.fecha}</td>
+                        <td>${inv.partido}</td>
+                        <td>${inv.pronostico}</td>
+                        <td>$${formatearNumero(inv.montoInversion)}</td>
+                        <td>${inv.cuota}</td>
+                        <td class="${estadoClass}">${inv.estado.toUpperCase()}</td>
+                        <td>${inv.usuario}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+            
+            // Abrir en nueva ventana
+            const ventana = window.open('', '_blank');
+            ventana.document.write(html);
+            ventana.document.close();
+            
+            setTimeout(() => {
+                ventana.print();
+            }, 500);
+        }
+
+        // Funciones auxiliares
+        function formatearNumero(num) {
+            return new Intl.NumberFormat('es-CO').format(num);
+        }
+
+        // Login con Enter
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+    </script>
+</body>
+</html>
