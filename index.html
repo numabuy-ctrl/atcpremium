@@ -1423,3 +1423,37 @@
     </script>
 </body>
 </html>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+
+<script>
+// Tu configuración ÚNICA
+const firebaseConfig = {
+  apiKey: "AIzaSyBJdl8baUmdJ_lGPBTEMMQ1J7bVfH89WKw",
+  authDomain: "numabuy-col.firebaseapp.com",
+  databaseURL: "https://numabuy-col.firebaseio.com",
+  projectId: "numabuy-col",
+  storageBucket: "numabuy-col.firebasestorage.app",
+  messagingSenderId: "15237560585",
+  appId: "1:15237560585:web:909fa8ba5563175ec5bbd8"
+};
+// Inicializar Firebase
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+// Sincronización en tiempo real
+function guardarEnNube(datos) {
+  database.ref('inversiones/' + datos.id).set(datos);
+}
+
+function cargarDesdeNube() {
+  database.ref('inversiones').on('value', (snapshot) => {
+    const datos = snapshot.val();
+    if (datos) {
+      estado.inversiones = Object.values(datos);
+      actualizarDashboard();
+    }
+  });
+}
+</script>
